@@ -129,63 +129,78 @@ export const HeroSection: React.FC = () => {
 
   return (
     <div id="home" className="relative w-full">
-      {/* Full-Screen Opening Video Stage on BOTH Mobile (100svh) and Laptop (100vh) */}
+      {/* Full-Screen Opening Video Stage on BOTH Mobile (fits full 16:9 width cleanly) and Laptop (100vh) */}
       <section
         ref={heroRef}
-        className="relative h-[100svh] lg:h-[100vh] w-full overflow-hidden bg-[#4D030E] text-[#FFF9E6]"
+        className="relative min-h-[100svh] lg:h-[100vh] w-full overflow-hidden bg-[#4D030E] text-[#FFF9E6] flex flex-col justify-between pt-20 pb-20 lg:block lg:p-0"
       >
-        {/* Top Navbar Readability Scrim */}
-        <div
-          className="pointer-events-none absolute top-0 inset-x-0 h-28 z-20 bg-gradient-to-b from-[#4D030E]/75 via-[#4D030E]/30 to-transparent"
-          aria-hidden="true"
-        />
-
-        {/* Fallback Poster if Mobile Blocks Autoplay */}
-        {posterAvailable &&
-          (!videoReady || autoplayBlocked || videoUnavailable) && (
-            <img
-              src={mediaUrls.heroPosterUrl}
-              alt="Subam Pattu Center Opening Showcase"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-          )}
-
-        {/* Full-Screen Opening Video */}
-        {!videoUnavailable && (
-          <video
-            ref={videoRef}
-            key={mediaUrls.heroVideoUrl}
-            src={mediaUrls.heroVideoUrl}
-            poster={posterAvailable ? mediaUrls.heroPosterUrl : undefined}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-label="Subam Pattu Center Opening Video"
-            onCanPlay={() => setVideoReady(true)}
-            onLoadedData={() => setVideoReady(true)}
-            onPlaying={() => {
-              setVideoReady(true);
-              setAutoplayBlocked(false);
-            }}
-            onError={() => {
-              setVideoUnavailable(true);
-              setVideoReady(false);
-            }}
-            className={`absolute inset-0 h-full w-full transition-opacity duration-700 object-cover object-center ${
-              videoReady || !posterAvailable ? 'opacity-100' : 'opacity-0'
-            }`}
+        {/* Subtle Ambient Backdrop on Mobile Portrait Behind 16:9 Stage */}
+        {posterAvailable && (
+          <img
+            src={mediaUrls.heroPosterUrl}
+            alt=""
+            aria-hidden="true"
+            className="lg:hidden pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 blur-xl scale-110"
           />
         )}
 
-        {/* Subtle Bottom Vignette for CTA Readability */}
+        {/* Top Navbar Readability Scrim */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-48 sm:h-52 z-10 bg-gradient-to-t from-[#4D030E]/90 via-[#5E0412]/45 to-transparent"
+          className="pointer-events-none absolute top-0 inset-x-0 h-28 z-20 bg-gradient-to-b from-[#4D030E]/85 via-[#4D030E]/35 to-transparent"
           aria-hidden="true"
         />
 
-        {/* Fallback Play Trigger only when browser blocks both unmuted and muted autoplay */}
+        {/* Video Stage: Full-width 16:9 fit on mobile so "Subam" is 100% unclipped; full-bleed cover on desktop */}
+        <div className="relative z-10 flex-1 flex items-center justify-center lg:static lg:block lg:h-full lg:w-full">
+          <div className="relative w-full aspect-video max-h-[54svh] lg:aspect-auto lg:max-h-none lg:h-full lg:w-full overflow-hidden border-y border-[#F7C948]/35 lg:border-0 bg-[#3B020A] lg:bg-transparent shadow-[0_18px_50px_rgba(0,0,0,0.5)] lg:shadow-none">
+            {/* Fallback Poster if Mobile Blocks Autoplay */}
+            {posterAvailable &&
+              (!videoReady || autoplayBlocked || videoUnavailable) && (
+                <img
+                  src={mediaUrls.heroPosterUrl}
+                  alt="Subam Pattu Center Opening Showcase"
+                  className="absolute inset-0 h-full w-full object-contain lg:object-cover object-center"
+                />
+              )}
+
+            {/* Full-Screen Opening Video */}
+            {!videoUnavailable && (
+              <video
+                ref={videoRef}
+                key={mediaUrls.heroVideoUrl}
+                src={mediaUrls.heroVideoUrl}
+                poster={posterAvailable ? mediaUrls.heroPosterUrl : undefined}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label="Subam Pattu Center Opening Video"
+                onCanPlay={() => setVideoReady(true)}
+                onLoadedData={() => setVideoReady(true)}
+                onPlaying={() => {
+                  setVideoReady(true);
+                  setAutoplayBlocked(false);
+                }}
+                onError={() => {
+                  setVideoUnavailable(true);
+                  setVideoReady(false);
+                }}
+                className={`absolute inset-0 h-full w-full transition-opacity duration-700 object-contain lg:object-cover object-center ${
+                  videoReady || !posterAvailable ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            )}
+          </div>
+        </div>
+
+        {/* Subtle Bottom Vignette for CTA Readability on Desktop */}
+        <div
+          className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 h-52 z-10 bg-gradient-to-t from-[#4D030E]/90 via-[#5E0412]/45 to-transparent"
+          aria-hidden="true"
+        />
+
+        {/* Fallback Play Trigger only when browser blocks muted autoplay */}
         {!videoUnavailable && autoplayBlocked && (
           <div className="absolute top-20 right-4 sm:top-24 sm:right-6 lg:top-auto lg:bottom-8 lg:right-8 z-30 flex items-center">
             <button
@@ -199,8 +214,8 @@ export const HeroSection: React.FC = () => {
           </div>
         )}
 
-        {/* Bottom Overlay: Brand Title + CTAs (leaves center of video 100% unobstructed on mobile & laptop) */}
-        <div className="absolute inset-x-0 bottom-16 lg:bottom-7 z-20 px-4 sm:px-8 lg:px-12">
+        {/* Bottom Overlay: Cleanly positioned below video on mobile, overlaid at bottom on laptop */}
+        <div className="relative lg:absolute lg:inset-x-0 lg:bottom-7 z-20 px-4 sm:px-8 lg:px-12 pt-5 pb-2 lg:p-0">
           <div className="mx-auto max-w-7xl flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
             <div className="hero-reveal space-y-1 text-center lg:text-left">
               <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#F7C948] font-semibold">

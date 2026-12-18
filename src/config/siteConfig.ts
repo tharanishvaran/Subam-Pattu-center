@@ -55,9 +55,9 @@ export const SITE_CONFIG: SiteConfig = {
   sundayShopNote: 'Open All Days Including Sunday',
   email: 'ranganathan2680@gmail.com',
   phones: [
-    { display: '99943 10863', tel: '+919994310863' },
-    { display: '98949 96092', tel: '+919894996092' },
     { display: '97882 17121', tel: '+919788217121' },
+    { display: '98949 96092', tel: '+919894996092' },
+    { display: '99943 10863', tel: '+919994310863' },
   ],
   whatsappNumber: '',
   googleMapsEmbedUrl:
