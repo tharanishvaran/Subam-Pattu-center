@@ -129,12 +129,12 @@ export const HeroSection: React.FC = () => {
 
   return (
     <div id="home" className="relative w-full">
-      {/* Full-Screen Opening Video Stage on BOTH Mobile (fits full 16:9 width cleanly) and Laptop (100vh) */}
+      {/* Full-Screen Opening Video Stage on BOTH Mobile (tall 10:9 crop keeping full crest visible) and Laptop (100vh) */}
       <section
         ref={heroRef}
-        className="relative min-h-[100svh] lg:h-[100vh] w-full overflow-hidden bg-[#4D030E] text-[#FFF9E6] flex flex-col justify-between pt-20 pb-20 lg:block lg:p-0"
+        className="relative min-h-[100svh] lg:h-[100vh] w-full overflow-hidden bg-[#4D030E] text-[#FFF9E6] flex flex-col justify-between pt-[68px] pb-20 lg:block lg:p-0"
       >
-        {/* Subtle Ambient Backdrop on Mobile Portrait Behind 16:9 Stage */}
+        {/* Subtle Ambient Backdrop on Mobile Behind Stage */}
         {posterAvailable && (
           <img
             src={mediaUrls.heroPosterUrl}
@@ -150,16 +150,16 @@ export const HeroSection: React.FC = () => {
           aria-hidden="true"
         />
 
-        {/* Video Stage: Full-width 16:9 fit on mobile so "Subam" is 100% unclipped; full-bleed cover on desktop */}
+        {/* Video Stage: Large 10:9 / 4:3 frame on mobile so every letter of "Subam Pattu Center" stays unclipped; full-bleed 100vh on desktop */}
         <div className="relative z-10 flex-1 flex items-center justify-center lg:static lg:block lg:h-full lg:w-full">
-          <div className="relative w-full aspect-video max-h-[54svh] lg:aspect-auto lg:max-h-none lg:h-full lg:w-full overflow-hidden border-y border-[#F7C948]/35 lg:border-0 bg-[#3B020A] lg:bg-transparent shadow-[0_18px_50px_rgba(0,0,0,0.5)] lg:shadow-none">
+          <div className="relative w-full aspect-[10/9] sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:w-full overflow-hidden border-y border-[#F7C948]/40 lg:border-0 bg-[#3B020A] lg:bg-transparent shadow-[0_18px_50px_rgba(0,0,0,0.5)] lg:shadow-none">
             {/* Fallback Poster if Mobile Blocks Autoplay */}
             {posterAvailable &&
               (!videoReady || autoplayBlocked || videoUnavailable) && (
                 <img
                   src={mediaUrls.heroPosterUrl}
                   alt="Subam Pattu Center Opening Showcase"
-                  className="absolute inset-0 h-full w-full object-contain lg:object-cover object-center"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
                 />
               )}
 
@@ -186,7 +186,7 @@ export const HeroSection: React.FC = () => {
                   setVideoUnavailable(true);
                   setVideoReady(false);
                 }}
-                className={`absolute inset-0 h-full w-full transition-opacity duration-700 object-contain lg:object-cover object-center ${
+                className={`absolute inset-0 h-full w-full transition-opacity duration-700 object-cover object-center ${
                   videoReady || !posterAvailable ? 'opacity-100' : 'opacity-0'
                 }`}
               />
