@@ -67,15 +67,23 @@ export const HeroSection: React.FC = () => {
       }
     };
 
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible' && video.paused) {
+        playMutedVideo();
+      }
+    };
+
     if (video.readyState >= 2) {
       playMutedVideo();
     } else {
       video.addEventListener('canplay', playMutedVideo, { once: true });
     }
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       cancelled = true;
       video.removeEventListener('canplay', playMutedVideo);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [mediaUrls.heroVideoUrl, videoUnavailable]);
 
@@ -157,6 +165,10 @@ export const HeroSection: React.FC = () => {
             aria-label="Subam Pattu Center Opening Video"
             onCanPlay={() => setVideoReady(true)}
             onLoadedData={() => setVideoReady(true)}
+            onPlaying={() => {
+              setVideoReady(true);
+              setAutoplayBlocked(false);
+            }}
             onError={() => {
               setVideoUnavailable(true);
               setVideoReady(false);
