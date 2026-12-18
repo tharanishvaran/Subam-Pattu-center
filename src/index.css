@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-maroon: #8B0018;
+    --color-burgundy: #A80F24;
+    --color-gold: #FFD447;
+    --color-gold-muted: #D97706;
+    --color-ivory: #FFF4C4;
+    --color-cream: #FFE89E;
+    --color-charcoal: #5C0410;
+    --color-charcoal-soft: #7A0414;
+    --font-serif-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    --font-serif-editorial: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    background-color: #FFF4C4;
+    color: #5C0410;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-sans-clean {
+  font-family: var(--font-sans);
+}
+
+/* Luxury silk ambient weave background for awaiting supplied media */
+.silk-weave-surface {
+  background-color: #8B0018;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(255, 212, 71, 0.22), transparent 65%),
+    radial-gradient(ellipse 70% 70% at 85% 80%, rgba(168, 15, 36, 0.9), transparent 70%),
+    linear-gradient(135deg, #4D030E 0%, #8B0018 48%, #A80F24 100%);
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.silk-shimmer-line {
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 212, 71, 0.55) 50%,
+      transparent 100%);
+}
+
+@keyframes silkShimmerSweep {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-silk-shimmer {
+  background: linear-gradient(110deg,
+      rgba(255, 244, 196, 0.25) 18%,
+      rgba(255, 212, 71, 0.48) 38%,
+      rgba(158, 7, 27, 0.14) 50%,
+      rgba(255, 212, 71, 0.42) 62%,
+      rgba(255, 244, 196, 0.25) 82%);
+  background-size: 220% 100%;
+  animation: silkShimmerSweep 1.7s linear infinite;
+}
+
+/* Gold underline hover animation */
+.nav-gold-link {
+  position: relative;
+}
+
+.nav-gold-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: #FFD447;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-gold-link:hover::after,
+.nav-gold-link[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Subtle custom scrollbar for horizontal track fallback */
+.luxury-scrollbar::-webkit-scrollbar {
+  height: 3px;
+  width: 4px;
+}
+
+.luxury-scrollbar::-webkit-scrollbar-track {
+  background: rgba(214, 182, 109, 0.15);
+}
+
+.luxury-scrollbar::-webkit-scrollbar-thumb {
+  background: #D6B66D;
+}
+
+/* Respect prefers-reduced-motion scroll behavior without overriding component animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
