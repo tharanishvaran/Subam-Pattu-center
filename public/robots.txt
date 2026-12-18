@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://subam-pattu-center.netlify.app/sitemap.xml
+Sitemap: https://subam-pattu-center.onrender.com/sitemap.xml
