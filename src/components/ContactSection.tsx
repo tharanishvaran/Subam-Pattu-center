@@ -65,8 +65,10 @@ export const ContactSection: React.FC = () => {
             Visit Subam Pattu Center
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#5C0410]/85 leading-relaxed">
-            Reach our Siruvanthadu showroom directly by phone, email, or visit
-            us in person for bridal, traditional, and festive silk selections.
+            Serving families across Siruvanthadu, Villupuram, Puducherry,
+            Kandamangalam, Valudavur, Vikravandi, Thirubuvanai &amp; Villianur
+            for Kanchipuram bridal silk, muhurtham, tissue, 9-yard madisar, and
+            handloom cotton sarees — open all days including Sunday.
           </p>
         </div>
 
