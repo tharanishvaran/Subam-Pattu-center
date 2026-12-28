@@ -119,10 +119,10 @@ export const OurStorySection: React.FC = () => {
                 )}
               </div>
 
-              {/* 2. Shop Owners Portrait Frame (exact 4:3 natural aspect ratio, object-top preserves faces & temple sign) */}
+              {/* 2. Shop Owners Portrait Frame (exact 3:4 natural aspect ratio, zero cropping) */}
               <div className="relative border border-[#FFD447]/70 bg-[#5C0410] overflow-hidden shadow-md">
                 {!ownersError ? (
-                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden">
                     <img
                       ref={ownersImgRef}
                       src="/media/shop-owners.jpg"
@@ -161,7 +161,7 @@ export const OurStorySection: React.FC = () => {
                     subtitle={`${SITE_CONFIG.proprietor} & ${SITE_CONFIG.leader}`}
                     label="Our Story"
                     tone="maroon"
-                    aspectClassName="aspect-[4/3] w-full"
+                    aspectClassName="aspect-[3/4] w-full"
                   />
                 )}
               </div>
