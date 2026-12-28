@@ -199,11 +199,11 @@ export const OurStorySection: React.FC = () => {
             </h2>
 
             <p className="story-fade text-base sm:text-lg text-[#5C0410] leading-[1.85] font-normal">
-              At Subam Pattu Center, we celebrate the timeless beauty of Indian
-              sarees. Every saree represents elegance, tradition, and the cultural
-              richness of Indian craftsmanship. Discover beautiful collections for
-              weddings, festivals, celebrations, and life&rsquo;s most memorable
-              occasions.
+              Welcome to Subam Pattu Center, trusted by families as the best
+              pattu saree shop in Siruvanthadu for authentic Siruvanthadu pattu
+              sarees and Indian handloom traditions. Every silk saree represents
+              elegance, craftsmanship, and celebration — curated for weddings,
+              muhurthams, festivals, and cherished family occasions.
             </p>
 
             {/* Editorial Business Colophon (strictly factual details only) */}
