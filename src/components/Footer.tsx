@@ -1,7 +1,6 @@
 import React from 'react';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
-import { BrandMonogram } from './BrandMonogram';
 
 const FOOTER_LINKS = [
   { label: 'Home', href: '#home' },
@@ -30,7 +29,11 @@ export const Footer: React.FC = () => {
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-5">
             <div className="flex items-center gap-4">
-              <BrandMonogram className="w-11 h-11 shrink-0" />
+              <img
+                src="/logo.png"
+                alt="Subam Pattu Center Logo"
+                className="w-14 h-14 rounded-full border-2 border-[#FFD447] object-cover shadow-md shrink-0"
+              />
               <div>
                 <h2 className="font-display text-2xl font-bold tracking-[0.2em] text-[#FFD447]">
                   {SITE_CONFIG.brandName}

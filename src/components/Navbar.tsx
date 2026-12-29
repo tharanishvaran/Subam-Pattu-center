@@ -83,14 +83,21 @@ export const Navbar: React.FC = () => {
           <a
             href="#home"
             onClick={(e) => handleLinkClick(e, '#home')}
-            className="group inline-flex flex-col leading-none focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFD447]"
+            className="group inline-flex items-center gap-3 leading-none focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFD447]"
             aria-label="Subam Pattu Center Home"
           >
-            <span className="font-display text-xl sm:text-2xl font-bold tracking-[0.24em] text-[#FFD447] group-hover:text-[#FFF8DC] transition-colors">
-              {SITE_CONFIG.brandShortTop}
-            </span>
-            <span className="mt-1 text-[9px] sm:text-[10px] tracking-[0.34em] uppercase text-[#FFF8DC] font-semibold">
-              {SITE_CONFIG.brandShortBottom}
+            <img
+              src="/logo.png"
+              alt="Subam Pattu Center Logo"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[#FFD447]/80 object-cover shadow-md shrink-0"
+            />
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-xl sm:text-2xl font-bold tracking-[0.24em] text-[#FFD447] group-hover:text-[#FFF8DC] transition-colors">
+                {SITE_CONFIG.brandShortTop}
+              </span>
+              <span className="mt-1 text-[9px] sm:text-[10px] tracking-[0.34em] uppercase text-[#FFF8DC] font-semibold">
+                {SITE_CONFIG.brandShortBottom}
+              </span>
             </span>
           </a>
 
@@ -160,13 +167,20 @@ export const Navbar: React.FC = () => {
         >
           <div>
             <div className="flex items-center justify-between pb-6 border-b border-[#FFD447]/30">
-              <div className="flex flex-col leading-none">
-                <span className="font-display text-xl font-bold tracking-[0.24em] text-[#FFD447]">
-                  {SITE_CONFIG.brandShortTop}
-                </span>
-                <span className="mt-1 text-[9px] tracking-[0.32em] uppercase text-[#FFF8DC] font-semibold">
-                  {SITE_CONFIG.brandShortBottom}
-                </span>
+              <div className="flex items-center gap-3 leading-none">
+                <img
+                  src="/logo.png"
+                  alt="Subam Pattu Center Logo"
+                  className="w-10 h-10 rounded-full border border-[#FFD447]/80 object-cover shadow shrink-0"
+                />
+                <div className="flex flex-col leading-none">
+                  <span className="font-display text-xl font-bold tracking-[0.24em] text-[#FFD447]">
+                    {SITE_CONFIG.brandShortTop}
+                  </span>
+                  <span className="mt-1 text-[9px] tracking-[0.32em] uppercase text-[#FFF8DC] font-semibold">
+                    {SITE_CONFIG.brandShortBottom}
+                  </span>
+                </div>
               </div>
               <button
                 type="button"
